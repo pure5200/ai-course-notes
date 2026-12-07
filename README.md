@@ -7,7 +7,7 @@
 | 讲次 | 主题 | 笔记 |
 | --- | --- | --- |
 | 第 1 讲 | 用 DeepSeek API 配置 Codex，构建职业规划网站 | [01-deepseek-api-codex.md](01-deepseek-api-codex.md) |
-| 第 2 讲 | 建立 GitHub 仓库，用 Markdown 归档笔记 | [02-github-repo.md](02-github-repo.md) |
+| 第 2 讲 | 建立 GitHub 仓库、用 Markdown 归档笔记；调用 skills 完成任务 | [02-github-repo.md](02-github-repo.md) |
 
 ## 说明
 
