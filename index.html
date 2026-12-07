@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工智能应用 · 课程笔记</title>
+<style>
+  :root{--ink:#1f2328;--sub:#5b6470;--line:#e2e6ea;--accent:#0b6bcb;--bg:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5f7f9;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:840px;margin:0 auto;padding:0 20px 64px}
+  header{background:var(--bg);border-bottom:1px solid var(--line);padding:40px 20px 30px;margin-bottom:26px}
+  header .inner{max-width:840px;margin:0 auto}
+  h1{margin:0 0 8px;font-size:26px;letter-spacing:.3px}
+  .sub{margin:0;color:var(--sub);font-size:14px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:26px 26px 6px;margin-bottom:22px}
+  h2{margin:0 0 10px;font-size:20px;line-height:1.5;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  h3{margin:22px 0 6px;font-size:15px;color:var(--accent)}
+  p,li{font-size:15px}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#eef1f4;border-radius:4px;padding:1px 5px;font-size:13px}
+  pre{background:#0d1117;color:#e6edf3;border-radius:8px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.6}
+  .tag{display:inline-block;background:#eaf2fd;color:var(--accent);font-size:12px;border-radius:20px;padding:2px 10px;margin:0 6px 6px 0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:28px}
+  @media(max-width:600px){h1{font-size:21px}.card{padding:20px 16px 4px}header{padding:28px 16px 22px}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<h1>人工智能应用 · 课程笔记</h1>
+<p class="sub">上课笔记与实践记录的在线版本 · 持续更新</p>
+</div></header>
+<div class="wrap">
+<section class="card">
+<h2>第 1 讲 · 用 DeepSeek API 配置 Codex 构建职业规划网站</h2>
+<div><span class="tag">2026-12-04</span><span class="tag">大模型 API</span><span class="tag">Codex CLI</span></div>
+<h3>这节课要解决什么</h3>
+<p>把写代码这件事交给 AI：用 DeepSeek 的模型能力，通过 Codex 命令行助手，把一个想法变成能打开、能用的网页，全程不手写复杂代码。</p>
+<h3>三个关键概念</h3>
+<ul>
+<li><strong>大模型 API</strong>：DeepSeek 提供 OpenAI 兼容接口，把 base_url 指向它、模型名换成 deepseek-chat，就能用 OpenAI 生态里的工具去调用。</li>
+<li><strong>Codex CLI</strong>：命令行编程 agent，能读写本地文件、执行命令、自己检查结果。</li>
+<li><strong>两者怎么接</strong>：Codex 支持自定义 model provider，用兼容协议把 DeepSeek 当后端模型。</li>
+</ul>
+<h3>配置流程</h3>
+<ol>
+<li>在 DeepSeek 开放平台创建 API Key，只完整显示一次，当场保存。</li>
+<li>全局安装 Codex CLI。</li>
+<li>写配置文件：声明 provider 名称、base_url、读取 Key 的环境变量名、默认模型。</li>
+<li>Key 只放环境变量，不写进代码，不提交到仓库。</li>
+<li>先用一句最简单的指令验证连通性，再进入正式任务。</li>
+</ol>
+<pre>model_provider = "deepseek"
+model = "deepseek-chat"
+
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com/v1"
+env_key = "DEEPSEEK_API_KEY"</pre>
+<h3>踩过的坑</h3>
+<ul>
+<li>base_url 少了末尾的 /v1 直接 404，报错信息不会告诉你是哪一段写错了。</li>
+<li>模型名要写平台文档里的准确名字，不是产品宣传里的名字。</li>
+<li>截图、贴日志、提交代码都可能带出 Key，统一走环境变量加忽略文件。</li>
+<li>别一次描述一个庞大系统，先做能跑的最小版本，再一次加一个功能。</li>
+</ul>
+<h3>做出来的东西</h3>
+<p>一个单文件 HTML 的「职业决策台」：七条职业通道横向对比，含条件判定、六维加权评分、热力矩阵与雷达图，数据存在浏览器本地，双击即可打开。</p>
+</section>
+<section class="card">
+<h2>第 2 讲 · 建立 GitHub 仓库并归档笔记</h2>
+<div><span class="tag">2026-12-07</span><span class="tag">GitHub</span><span class="tag">Markdown</span><span class="tag">skills</span></div>
+<h3>这节课要解决什么</h3>
+<p>代码和笔记不能只躺在本地硬盘。用 GitHub 做版本管理与公开归档，形成可回看、可分享、可验证的学习记录。</p>
+<h3>关键概念</h3>
+<ul>
+<li><strong>仓库</strong>：一个项目的文件夹，加上完整的修改历史。</li>
+<li><strong>提交</strong>：一次带说明的存档点，说明写清改了什么。</li>
+<li><strong>分支</strong>：默认主分支叫 main。</li>
+<li><strong>README</strong>：仓库首页，别人点进来先看到它。</li>
+</ul>
+<h3>操作流程</h3>
+<ol>
+<li>右上角加号，选 New repository。</li>
+<li>填仓库名、写一句描述，选 Public，勾上 Add a README file。</li>
+<li>点 Create repository。</li>
+<li>进仓库点 Add file，选 Create new file。</li>
+<li>文件名里写路径（如 notes/01.md）会自动建出目录。</li>
+<li>粘贴内容，点 Commit changes，写清提交说明。</li>
+</ol>
+<h3>调用 skills 完成任务</h3>
+<p>skill 是把一类任务的做法打包成技能包：写清什么情况下用它、按什么顺序调用哪些工具、产出要符合什么规范。可以理解成给 AI 的作业指导书，而不是一句提示词。</p>
+<ul>
+<li>说目标，别只报工具名：说「把这个表按学院汇总成一张图」，比说「调用表格技能」更容易匹配到对的技能。</li>
+<li>用技能认得的关键词，比如提到飞书文档、PPT、读取 PDF 才会命中。</li>
+<li>需要指定时直接点名，避免系统自己挑错方向。</li>
+<li>一次只提一个任务，塞三件事进去往往只接住第一件。</li>
+</ul>
+<h3>踩过的坑</h3>
+<ul>
+<li>建仓库忘了勾 README，拿到的是空仓库，还得补第一次提交。</li>
+<li>提交说明只写 update，过一周自己都看不懂。</li>
+<li>密钥误提交很麻烦：立刻在平台重置，删掉文件也不会让历史记录里的内容消失。</li>
+</ul>
+</section>
+<footer>
+<p>完整笔记与更新记录：<a href="https://github.com/pure5200/ai-course-notes">github.com/pure5200/ai-course-notes</a></p>
+</footer>
+</div>
+</body>
+</html>
